@@ -10,4 +10,6 @@ import java.util.Optional;
 public interface CategoriaRepository extends JpaRepository<CategoriaEntity, Long> {
     Optional<CategoriaEntity> findByNombreIgnoreCase(String nombre);
     Page<CategoriaEntity> findAll(Pageable pageable);
+
+    boolean existsByNombre(String nombre);
 }

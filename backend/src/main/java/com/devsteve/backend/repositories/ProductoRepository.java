@@ -19,8 +19,7 @@ public interface ProductoRepository extends JpaRepository<ProductoEntity, Long> 
     Page<ProductoEntity> findByEstado(Boolean estado, Pageable pageable);
 
     Page<ProductoEntity> findByUnidadBase(UnidadMedida unidadBase, Pageable pageable);
-    Page<ProductoEntity> findByTipoManejoStock(TipoManejoStock tipoManejoStock);
-
+    Page<ProductoEntity> findByTipoManejoStock(TipoManejoStock tipoManejoStock, Pageable pageable);
 
     @Query("SELECT p FROM ProductoEntity p WHERE DATE(p.createdAt) = :fecha")
     Page<ProductoEntity> findByCreatedAtDate(@Param("fecha") LocalDate fecha, Pageable pageable);
