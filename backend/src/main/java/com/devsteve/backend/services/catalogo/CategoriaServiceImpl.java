@@ -54,12 +54,14 @@ public class CategoriaServiceImpl implements ICategoriaService{
     }
 
     @Override
+    @Transactional
     public void eliminar(Long id) {
         this.buscarPorId(id);
         categoriaRepository.deleteById(id);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Optional<CategoriaResponse> buscarPorId(Long id) {
         CategoriaEntity entity = categoriaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Categoria con id: " + id + " no encontrada."));
@@ -67,12 +69,14 @@ public class CategoriaServiceImpl implements ICategoriaService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Page<CategoriaResponse> listarTodos(Pageable pageable) {
         return categoriaRepository.findAll(pageable)
                 .map(categoriaMapper::toResponse);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Optional<CategoriaResponse> buscarPorNombre(String nombre) {
         CategoriaEntity entity = categoriaRepository.findByNombreIgnoreCase(nombre)
                 .orElseThrow(() -> new RuntimeException("Categoria con nombre: " + nombre + " no encontrada."));
