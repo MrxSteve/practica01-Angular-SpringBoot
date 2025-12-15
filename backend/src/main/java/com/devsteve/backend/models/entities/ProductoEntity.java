@@ -1,6 +1,5 @@
 package com.devsteve.backend.models.entities;
 
-import com.devsteve.backend.models.enums.TipoManejoStock;
 import com.devsteve.backend.models.enums.UnidadMedida;
 import jakarta.persistence.*;
 import lombok.*;
@@ -23,24 +22,17 @@ public class ProductoEntity {
     @Column(length = 100, nullable = false)
     private String nombre;
 
-    @Column(columnDefinition = "TEXT")
-    private String descripcion;
+    @Column(length = 50)
+    private String marca;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "unidad_base", length = 20, nullable = false)
     @Builder.Default
     private UnidadMedida unidadBase = UnidadMedida.UNIDAD;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "tipo_manejo_stock", length = 20, nullable = false)
     @Builder.Default
-    private TipoManejoStock tipoManejoStock = TipoManejoStock.POR_PRODUCTO;
-
-    @Builder.Default
+    @Column(nullable = false)
     private Boolean estado = true;
-
-    @Builder.Default
-    private Integer stock = 0;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
@@ -55,7 +47,7 @@ public class ProductoEntity {
     private CategoriaEntity categoria;
 
     @OneToMany(mappedBy = "producto", fetch = FetchType.LAZY,
-               cascade = CascadeType.ALL, orphanRemoval = true)
+            cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<ImagenEntity> imagenes = new ArrayList<>();
 
