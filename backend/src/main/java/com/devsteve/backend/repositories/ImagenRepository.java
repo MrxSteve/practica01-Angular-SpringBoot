@@ -9,4 +9,6 @@ import java.util.Optional;
 public interface ImagenRepository extends JpaRepository<ImagenEntity, Long> {
     List<ImagenEntity> findByProducto_Id(Long productoId);
     Optional<ImagenEntity> findByProducto_IdAndPrincipalTrue(Long productoId);
+    long countByProducto_Id(Long productoId);
+    void deleteAllByProducto_Id(Long productoId);
 }
