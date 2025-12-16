@@ -68,7 +68,7 @@ public class ImagenController {
         return ResponseEntity.ok(response);
     }
 
-    @DeleteMapping("/{imagenId}")
+    @DeleteMapping("/imagen/{imagenId}")
     public ResponseEntity<Void> eliminarImagen(@PathVariable Long imagenId) {
         imagenService.eliminarImagen(imagenId);
         return ResponseEntity.noContent().build();

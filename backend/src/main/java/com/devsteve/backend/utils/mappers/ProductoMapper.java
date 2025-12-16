@@ -8,6 +8,7 @@ import org.mapstruct.*;
 
 @Mapper(
         componentModel = "spring",
+        uses = {ImagenMapper.class},
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
         unmappedTargetPolicy = ReportingPolicy.IGNORE,
         unmappedSourcePolicy = ReportingPolicy.IGNORE
